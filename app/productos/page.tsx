@@ -3,7 +3,7 @@
 import React, { useEffect, useState } from 'react';
 import { useRouter } from 'next/navigation';
 import api from '../../services/api';
-import { Search, LogOut, Package, Eye, Plus, Pencil, Trash2, X } from 'lucide-react';
+import { Search, LogOut, Package, Eye, Plus, Pencil, Trash2, X, ShoppingCart } from 'lucide-react';
 
 interface Producto {
   idProducto?: number;
@@ -186,16 +186,27 @@ export default function ProductosPage() {
             </div>
           </div>
 
-          <button
-            onClick={() => {
-              localStorage.removeItem('token');
-              router.push('/login');
-            }}
-            className="flex items-center gap-2 bg-red-600/80 hover:bg-red-600 text-white text-sm px-4 py-2.5 rounded-lg transition duration-200 self-start md:self-auto"
-          >
-            <LogOut size={16} />
-            Cerrar Sesión
-          </button>
+          {/* Grupo de Botones de Navegación */}
+          <div className="flex items-center gap-3 self-start md:self-auto">
+            <button
+              onClick={() => router.push('/ventas')}
+              className="flex items-center gap-2 bg-emerald-600 hover:bg-emerald-500 text-white text-sm font-medium px-4 py-2.5 rounded-lg transition duration-200 shadow-md"
+            >
+              <ShoppingCart size={18} />
+              Ir a Ventas
+            </button>
+
+            <button
+              onClick={() => {
+                localStorage.removeItem('token');
+                router.push('/login');
+              }}
+              className="flex items-center gap-2 bg-red-600/80 hover:bg-red-600 text-white text-sm px-4 py-2.5 rounded-lg transition duration-200"
+            >
+              <LogOut size={16} />
+              Cerrar Sesión
+            </button>
+          </div>
         </div>
 
         {/* Filtro y Nuevo Producto */}

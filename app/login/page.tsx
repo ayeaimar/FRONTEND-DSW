@@ -3,11 +3,11 @@
 import React, { useState } from 'react';
 import { useRouter } from 'next/navigation';
 import api from '../../services/api';
-import { Lock, User, AlertCircle } from 'lucide-react';
+import { Lock, Mail, AlertCircle } from 'lucide-react';
 
 export default function LoginPage() {
   const router = useRouter();
-  const [username, setUsername] = useState('');
+  const [email, setEmail] = useState('');
   const [password, setPassword] = useState('');
   const [error, setError] = useState('');
   const [loading, setLoading] = useState(false);
@@ -18,13 +18,16 @@ export default function LoginPage() {
     setLoading(true);
 
     try {
+      // 1. Enviamos 'email' y 'password' que es lo que espera tu backend
       const response = await api.post('/login', {
-        username,
+        email,
         password,
       });
 
       const token = response.data.token;
+      
       if (token) {
+        // 2. Guardamos el JWT en localStorage para que lo usen todas las llamadas a la API
         localStorage.setItem('token', token);
         router.push('/productos');
       } else {
@@ -58,16 +61,18 @@ export default function LoginPage() {
 
         <form onSubmit={handleSubmit} className="space-y-6">
           <div>
-            <label className="block text-sm font-medium text-gray-300 mb-2">Usuario</label>
+            <label className="block text-sm font-medium text-gray-300 mb-2">Email / Usuario</label>
             <div className="relative">
-              <span className="absolute inset-y-0 left-0 flex items-center pl-3 text-gray-500"><User size={18} /></span>
+              <span className="absolute inset-y-0 left-0 flex items-center pl-3 text-gray-500">
+                <Mail size={18} />
+              </span>
               <input
-                type="text"
+                type="email"
                 required
-                value={username}
-                onChange={(e) => setUsername(e.target.value)}
+                value={email}
+                onChange={(e) => setEmail(e.target.value)}
                 className="w-full bg-gray-900 border border-gray-700 rounded-md py-2 pl-10 pr-4 text-white placeholder-gray-500 focus:outline-none focus:ring-2 focus:ring-blue-500 text-sm"
-                placeholder="Ej: juan.perez"
+                placeholder="ayetest@tienda.com"
               />
             </div>
           </div>
@@ -75,7 +80,9 @@ export default function LoginPage() {
           <div>
             <label className="block text-sm font-medium text-gray-300 mb-2">Contraseña</label>
             <div className="relative">
-              <span className="absolute inset-y-0 left-0 flex items-center pl-3 text-gray-500"><Lock size={18} /></span>
+              <span className="absolute inset-y-0 left-0 flex items-center pl-3 text-gray-500">
+                <Lock size={18} />
+              </span>
               <input
                 type="password"
                 required

@@ -1,24 +1,22 @@
 import axios from 'axios';
 
-// Creamos la instancia base apuntando al puerto de tu backend (cambialo si usás otro puerto)
+// Instancia global de Axios apuntando al puerto 4000 del backend
 const api = axios.create({
-  baseURL: 'http://localhost:3000/api',
+  baseURL: 'http://localhost:4000/api',
   headers: {
     'Content-Type': 'application/json',
   },
 });
 
-// Este interceptor se ejecuta ANTES de mandar cualquier petición al backend
+// Interceptor: Inyecta el token Bearer en cada petición si existe en localStorage
 api.interceptors.request.use(
   (config) => {
-    // Intentamos buscar el token JWT guardado en el navegador (localStorage)
-    const token = typeof window !== 'undefined' ? localStorage.getItem('token') : null;
-    
-    // Si hay un token, se lo inyectamos de forma automática en las cabeceras como Bearer Token
-    if (token && config.headers) {
-      config.headers.Authorization = `Bearer ${token}`;
+    if (typeof window !== 'undefined') {
+      const token = localStorage.getItem('token');
+      if (token && config.headers) {
+        config.headers.Authorization = `Bearer ${token}`;
+      }
     }
-    
     return config;
   },
   (error) => {
